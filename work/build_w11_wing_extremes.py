@@ -35,8 +35,9 @@ def build(mode):
    ff=faces[regions==region]
    if not len(ff) or (mode=='NO_WINGS' and region!='body'):continue
    used,newids=np.unique(ff,return_inverse=True);newattrs={k:a[used].copy() for k,a in attrs.items()}
-   if mode in ['DOUBLE_AREA','MEGA_9X_AREA'] and region!='body':
-    chord_factor=3 if mode=='MEGA_9X_AREA' else 2;span_factor=3 if mode=='MEGA_9X_AREA' else 1
+   if mode in ['DOUBLE_AREA','MEGA_9X_AREA','MEGA_HALF_FRONT'] and region!='body':
+    chord_factor=3 if mode in ['MEGA_9X_AREA','MEGA_HALF_FRONT'] else 2;span_factor=3 if mode in ['MEGA_9X_AREA','MEGA_HALF_FRONT'] else 1
+    if mode=='MEGA_HALF_FRONT' and region=='front':chord_factor/=np.sqrt(2);span_factor/=np.sqrt(2)
     pos=newattrs['POSITION'];x=-pos[:,1];pos[:,1]=-(anchors[region]+chord_factor*(x-anchors[region]));pos[:,0]*=span_factor
     if 'NORMAL' in newattrs:
      a=newattrs['NORMAL'];a[:,0]/=span_factor;a[:,1]/=chord_factor;a/=np.maximum(np.linalg.norm(a,axis=1,keepdims=True),1e-20)
@@ -47,11 +48,13 @@ def build(mode):
    for name,a in newattrs.items():
     old=doc['accessors'][p['attributes'][name]];pr['attributes'][name]=append(a,old['componentType'],old['type'],34962)
    pr['indices']=append(newids.astype('<u4').reshape(-1,1),5125,'SCALAR',34963);groups[region].append(pr);counts[region]+=len(ff)
- if mode=='MEGA_9X_AREA':
+ if mode in ['MEGA_9X_AREA','MEGA_HALF_FRONT']:
   # Extended visual mounting struts bridge the forward-grown wing to the unchanged nose.
   pv=[];pf=[]
   for sign in [-1,1]:
-   aa=np.array([-2.53,sign*.07,.20]);bb=np.array([-3.50,sign*.19,.18]);axis=bb-aa;axis/=np.linalg.norm(axis);u=np.cross(axis,[0,0,1]);u/=np.linalg.norm(u);w=np.cross(axis,u);off=len(pv)
+   aa=np.array([-2.53,sign*.07,.20]);bb=np.array([-3.50,sign*.19,.18]);
+   if mode=='MEGA_HALF_FRONT':bb[0]=anchors['front']+(bb[0]-anchors['front'])/np.sqrt(2);bb[1]/=np.sqrt(2)
+   axis=bb-aa;axis/=np.linalg.norm(axis);u=np.cross(axis,[0,0,1]);u/=np.linalg.norm(u);w=np.cross(axis,u);off=len(pv)
    for end in [aa,bb]:
     for i in range(12):pv.append(end+.025*(np.cos(i*np.pi/6)*u+np.sin(i*np.pi/6)*w))
    for i in range(12):
@@ -70,6 +73,7 @@ def build(mode):
   if not pr:continue
   mi=len(meshes);meshes.append({'name':{'body':'W11 unchanged body tyres floor chassis','front':'Front wing assembly','rear':'Rear wing assembly','mounts':'MEGA extended front wing mounts'}[region],'primitives':pr});nodes[0]['children'].append(len(nodes));nodes.append({'name':meshes[-1]['name'],'mesh':mi})
  d['meshes']=meshes;d['nodes']=nodes;d['scenes']=[{'name':'W11 '+mode,'nodes':[0]}];d['scene']=0;d['buffers']=[{'byteLength':len(buf)}];d['asset']['extras']={'variant':mode,'no_simulation':True,'wing_chord_factor':3 if mode=='MEGA_9X_AREA' else 2 if mode=='DOUBLE_AREA' else 0 if mode=='NO_WINGS' else 1,'wing_span_factor':3 if mode=='MEGA_9X_AREA' else 0 if mode=='NO_WINGS' else 1};d.pop('animations',None)
+ if mode=='MEGA_HALF_FRONT':d['asset']['extras'].update(wing_chord_factor=None,wing_span_factor=None,front_chord_factor=float(3/np.sqrt(2)),front_span_factor=float(3/np.sqrt(2)),rear_chord_factor=3,rear_span_factor=3)
  jb=json.dumps(d,separators=(',',':')).encode();jb+=b' '*((-len(jb))%4);buf+=b'\0'*((-len(buf))%4);total=12+8+len(jb)+8+len(buf);file=OUT/f'W11_{mode}.glb';file.write_bytes(struct.pack('<III',0x46546c67,2,total)+struct.pack('<II',len(jb),0x4e4f534a)+jb+struct.pack('<II',len(buf),0x004e4942)+buf)
  result={'file':file.name,'bytes':file.stat().st_size,'triangles':counts,'unchanged_body_max_vertex_difference_m':bodydelta,'wing_bounds_m':{}}
  for k,v in metric.items():
@@ -77,14 +81,19 @@ def build(mode):
    vv=np.vstack(v);result['wing_bounds_m'][k]={'min':vv.min(0).tolist(),'max':vv.max(0).tolist(),'span_m':float(np.ptp(vv[:,1])),'chord_envelope_m':float(np.ptp(vv[:,0]))}
  assert bodydelta==0
  return result
-if '--mega-only' in sys.argv:
+if '--half-front-only' in sys.argv:
+ report=json.loads((OUT/'GEOMETRY_AUDIT.json').read_text());modes=['MEGA_HALF_FRONT']
+elif '--mega-only' in sys.argv:
  report=json.loads((OUT/'GEOMETRY_AUDIT.json').read_text());modes=['MEGA_9X_AREA']
-else:modes=['BASELINE','NO_WINGS','DOUBLE_AREA','MEGA_9X_AREA']
-report['interpretation']='DOUBLE_AREA: 2x chord, 1x span, 1x height. MEGA_9X_AREA: 3x chord, 3x span, 1x height; 9x horizontal planform area. Geometry only; no simulations.'
+else:modes=['BASELINE','NO_WINGS','DOUBLE_AREA','MEGA_9X_AREA','MEGA_HALF_FRONT']
+report['interpretation']='DOUBLE_AREA: 2x chord, 1x span, 1x height. MEGA_9X_AREA: 3x chord, 3x span, 1x height; 9x horizontal planform area. MEGA_HALF_FRONT: front 3/sqrt(2) chord and span, 4.5x original area; rear unchanged at 9x area. Geometry only; no simulations.'
 for mode in modes:report['variants'][mode]=build(mode)
 for k in ['front','rear']:
  a=report['variants']['BASELINE']['wing_bounds_m'][k];b=report['variants']['DOUBLE_AREA']['wing_bounds_m'][k];assert np.isclose(b['chord_envelope_m']/a['chord_envelope_m'],2);assert np.isclose(b['span_m'],a['span_m'])
 for k in ['front','rear']:
  a=report['variants']['BASELINE']['wing_bounds_m'][k];b=report['variants']['MEGA_9X_AREA']['wing_bounds_m'][k];assert np.isclose(b['chord_envelope_m']/a['chord_envelope_m'],3);assert np.isclose(b['span_m']/a['span_m'],3)
+if 'MEGA_HALF_FRONT' in report['variants']:
+ for k in ['front','rear']:
+  a=report['variants']['MEGA_9X_AREA']['wing_bounds_m'][k];b=report['variants']['MEGA_HALF_FRONT']['wing_bounds_m'][k];factor=1/np.sqrt(2) if k=='front' else 1;assert np.isclose(b['span_m']/a['span_m'],factor);assert np.isclose(b['chord_envelope_m']/a['chord_envelope_m'],factor)
 assert report['variants']['NO_WINGS']['triangles']['front']==0 and report['variants']['NO_WINGS']['triangles']['rear']==0
 (OUT/'GEOMETRY_AUDIT.json').write_text(json.dumps(report,indent=2));print(json.dumps({k:v['triangles'] for k,v in report['variants'].items()}))

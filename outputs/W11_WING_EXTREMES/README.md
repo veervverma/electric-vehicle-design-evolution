@@ -25,3 +25,6 @@ W11_MEGA_9X_AREA.glb: both original wing assemblies now have 3× chord and 3× s
 This is deliberately an exaggerated comparison shape, not a legal racing design, structurally engineered wing, or guaranteed downforce increase. Wide wings extend well outside the tyres. Clearance, mounting strength and manufacturability are not certified. No simulations have been run, and no existing airflow fields have been attached to this model.
 
 Two visual front-wing mounting extensions bridge the forward-grown mega assembly to the unchanged nose. They are additional geometry, not modifications to the original body. They have not been structurally engineered or certified for manufacture.
+
+## Half-MEGA front wing — rear unchanged
+W11_MEGA_HALF_FRONT.glb: front wing horizontal planform area is exactly half the MEGA_9X_AREA version, or 4.5× baseline. Front span and chord are each scaled by1/√2 relative to MEGA (3/√2≈2.1213 times baseline); height is unchanged. Rear wing remains at3× baseline chord and span (9× area). Body/floor/tyre/suspension geometry is unchanged. Front visual mounting extensions are shortened/repositioned to meet the smaller wing. Earlier variants are retained unchanged. No aerodynamic simulations or force calculations have been run.
