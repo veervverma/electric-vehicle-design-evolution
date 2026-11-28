@@ -1,6 +1,24 @@
 {
   "models": [
     {
+      "family": "W11 wing extremes \u00b7 geometry only",
+      "label": "W11 original \u00b7 baseline",
+      "path": "../outputs/W11_WING_EXTREMES/W11_BASELINE.glb",
+      "ext": "glb"
+    },
+    {
+      "family": "W11 wing extremes \u00b7 geometry only",
+      "label": "W11 \u00b7 no front/rear wings",
+      "path": "../outputs/W11_WING_EXTREMES/W11_NO_WINGS.glb",
+      "ext": "glb"
+    },
+    {
+      "family": "W11 wing extremes \u00b7 geometry only",
+      "label": "W11 \u00b7 double wing planform area",
+      "path": "../outputs/W11_WING_EXTREMES/W11_DOUBLE_AREA.glb",
+      "ext": "glb"
+    },
+    {
       "family": "Advanced EV sedan V1",
       "label": "Advanced Sedan Assembled Reference",
       "path": "../outputs/advanced_ev_sedan/advanced_sedan_assembled_reference.stl",
