@@ -2,6 +2,12 @@
   "models": [
     {
       "family": "W11 wing extremes \u00b7 geometry only",
+      "label": "W11 \u00b7 MEGA 9x wing planform area",
+      "path": "../outputs/W11_WING_EXTREMES/W11_MEGA_9X_AREA.glb",
+      "ext": "glb"
+    },
+    {
+      "family": "W11 wing extremes \u00b7 geometry only",
       "label": "W11 original \u00b7 baseline",
       "path": "../outputs/W11_WING_EXTREMES/W11_BASELINE.glb",
       "ext": "glb"

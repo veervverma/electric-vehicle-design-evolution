@@ -18,3 +18,10 @@ Source is a textured rendering mesh, with metre-scale coordinates. These are not
 
 ## Provenance
 Original model: Kevin Love SketchFab / Tyler_Kevin, https://sketchfab.com/3d-models/mercedec-f1-2020-0d97207d829441ba95952598f84e8d63 . License CC BY 4.0. Changes: position-welded component classification for selection, node regrouping, removal of selected wing geometry or longitudinal wing stretch. Original UVs and embedded textures retained. Body vertices are unchanged.
+
+## MEGA extension — 9× wing planform area
+W11_MEGA_9X_AREA.glb: both original wing assemblies now have 3× chord and 3× span, with unchanged height. The same selected wing/endplate/hardware components are transformed. Front assembly grows forward and outboard; rear assembly grows aft and outboard. The earlier no-wing and 2×-area files are retained unchanged. Body/floor/tyre/suspension positions remain unchanged.
+
+This is deliberately an exaggerated comparison shape, not a legal racing design, structurally engineered wing, or guaranteed downforce increase. Wide wings extend well outside the tyres. Clearance, mounting strength and manufacturability are not certified. No simulations have been run, and no existing airflow fields have been attached to this model.
+
+Two visual front-wing mounting extensions bridge the forward-grown mega assembly to the unchanged nose. They are additional geometry, not modifications to the original body. They have not been structurally engineered or certified for manufacture.

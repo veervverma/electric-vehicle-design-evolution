@@ -1,7 +1,7 @@
 {
   "source": "references/mercedec-f1-2020/mercedec-f1-2020.glb",
   "source_sha256": "f63aa9ab4a1225080b5968ebbaa7aeb1bc909b506e1cae9d41df6a08b38ec11f",
-  "interpretation": "Double planform area by doubling longitudinal chord; span and height unchanged. Not twice all dimensions.",
+  "interpretation": "DOUBLE_AREA: 2x chord, 1x span, 1x height. MEGA_9X_AREA: 3x chord, 3x span, 1x height; 9x horizontal planform area. Geometry only; no simulations.",
   "anchors_cfd_x_m": {
     "front": -1.9599640369415283,
     "rear": 2.1639599800109863
@@ -2881,6 +2881,47 @@
           ],
           "span_m": 1.0519850254058838,
           "chord_envelope_m": 1.6354899406433105
+        }
+      }
+    },
+    "MEGA_9X_AREA": {
+      "file": "W11_MEGA_9X_AREA.glb",
+      "bytes": 22530652,
+      "triangles": {
+        "body": 166162,
+        "front": 8912,
+        "rear": 10215,
+        "added_mounts": 88
+      },
+      "unchanged_body_max_vertex_difference_m": 0,
+      "wing_bounds_m": {
+        "front": {
+          "min": [
+            -4.233369827270508,
+            -3.000678062438965,
+            0.12484540045261383
+          ],
+          "max": [
+            -1.9599640369415283,
+            3.000678062438965,
+            0.3621453046798706
+          ],
+          "span_m": 6.00135612487793,
+          "chord_envelope_m": 2.2734057903289795
+        },
+        "rear": {
+          "min": [
+            2.1639599800109863,
+            -1.5779775381088257,
+            0.2564601004123688
+          ],
+          "max": [
+            4.617195129394531,
+            1.5779775381088257,
+            1.0192949771881104
+          ],
+          "span_m": 3.1559550762176514,
+          "chord_envelope_m": 2.453235149383545
         }
       }
     }
