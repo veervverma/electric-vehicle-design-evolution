@@ -1,0 +1,11 @@
+from pathlib import Path
+import hashlib,json,subprocess,numpy as np,imageio_ffmpeg
+ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'outputs/W11_WINGLESS_SIMULATION_VIDEOS';source=ROOT/'outputs/W11_WING_EXTREMES/W11_NO_WINGS.glb';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();manifest={'model':'W11_NO_WINGS.glb','model_sha256':sha(source),'solver_sha256':sha(ROOT/'docs/side-flow-worker.js'),'method':'D2Q9 TRT lattice-Boltzmann, external 2D source-triangle projections','reynolds_number':1000,'grid':[480,144],'lattice_inlet_speed':.03,'lattice_steps_per_view':19200,'recording_stride':40,'configured_tracers_per_projection':30000,'force_prediction':False,'grid_independence_established':False,'experimental_validation':False,'physical_full_scale_time_mapping':False,'runs':{}}
+for view in ['side','top']:
+ run=json.loads((OUT/f'{view.upper()}_RUN_STATS.json').read_text());geo=json.loads((OUT/f'{view.upper()}_GEOMETRY.json').read_text());assert geo['source_sha256']==manifest['model_sha256'];assert len(run['stats'])==481 and run['steps']==19200
+ data=np.fromfile(ROOT/f'work/wingless-video/fields/{view}/0480.bin',dtype='<f4').reshape(3,-1);assert np.isfinite(data).all();assert (data[:2,geo['solid_indices']]==0).all()
+ p=OUT/f'W11_NO_WINGS_{view.upper()}_FLOW.mp4';frames,seconds=imageio_ffmpeg.count_frames_and_secs(str(p));assert frames==481 and abs(seconds-481/24)<.06
+ subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),'-v','error','-i',str(p),'-f','null','-'],check=True,capture_output=True,timeout=120)
+ manifest['runs'][view]={'video_file':p.name,'video_bytes':p.stat().st_size,'video_sha256':sha(p),'video_frames':frames,'playback_seconds':seconds,'fps':24,'video_size':[1600,1200],'codec':'H.264 / yuv420p MP4','decode_check_passed':True,'final_flow_age_car_lengths':run['stats'][-1]['flowTimes'],'final_max_Mach':run['stats'][-1]['maxMach'],'final_max_density_variation':run['stats'][-1]['maxRhoError'],'peak_recorded_density_variation':max(s['maxRhoError'] for s in run['stats']),'all_recorded_values_within_solver_numerical_guards':all(s['maxMach']<=.3 and s['maxRhoError']<=.15 for s in run['stats']),'final_solid_velocity_zero':True,'wall_seconds':run['wall_seconds']}
+ print(view,frames,seconds,'decode passed',flush=True)
+(OUT/'RUN_MANIFEST.json').write_text(json.dumps(manifest,indent=2));print('All output checks passed',flush=True)

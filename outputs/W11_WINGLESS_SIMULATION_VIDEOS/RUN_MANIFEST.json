@@ -1,0 +1,67 @@
+{
+  "model": "W11_NO_WINGS.glb",
+  "model_sha256": "6e6779ac8ed32d2dfbb9cbb652e365cb36133ec991a830b306f47ccc6ab1e708",
+  "solver_sha256": "cf68ea675dbfaf9a9adbeee9445825338989524adcaabdc1613fd047e1df0455",
+  "method": "D2Q9 TRT lattice-Boltzmann, external 2D source-triangle projections",
+  "reynolds_number": 1000,
+  "grid": [
+    480,
+    144
+  ],
+  "lattice_inlet_speed": 0.03,
+  "lattice_steps_per_view": 19200,
+  "recording_stride": 40,
+  "configured_tracers_per_projection": 30000,
+  "force_prediction": false,
+  "grid_independence_established": false,
+  "experimental_validation": false,
+  "physical_full_scale_time_mapping": false,
+  "runs": {
+    "side": {
+      "video_file": "W11_NO_WINGS_SIDE_FLOW.mp4",
+      "video_bytes": 7958007,
+      "video_sha256": "5a13cf99774104f8ebe90c6b922ab4308473ca7239fec50ca3a169af7bca179d",
+      "video_frames": 481,
+      "playback_seconds": 20.04,
+      "fps": 24,
+      "video_size": [
+        1600,
+        1200
+      ],
+      "codec": "H.264 / yuv420p MP4",
+      "decode_check_passed": true,
+      "final_flow_age_car_lengths": 3.264712063509636,
+      "final_max_Mach": 0.08101926853176958,
+      "final_max_density_variation": 0.006077013909816742,
+      "peak_recorded_density_variation": 0.04984781704843044,
+      "all_recorded_values_within_solver_numerical_guards": true,
+      "final_solid_velocity_zero": true,
+      "wall_seconds": 197.079,
+      "final_field_file": "SIDE_FINAL_FIELD.npz",
+      "final_field_sha256": "c52687da9a75342fac45bf70dbf554b37e98d7b726377ae88b299210adeabe77"
+    },
+    "top": {
+      "video_file": "W11_NO_WINGS_TOP_FLOW.mp4",
+      "video_bytes": 19185937,
+      "video_sha256": "a13ed585f85be78c2e6c4cb3967e53df16591862a0142999537ec4062045e59d",
+      "video_frames": 481,
+      "playback_seconds": 20.04,
+      "fps": 24,
+      "video_size": [
+        1600,
+        1200
+      ],
+      "codec": "H.264 / yuv420p MP4",
+      "decode_check_passed": true,
+      "final_flow_age_car_lengths": 3.264712063509636,
+      "final_max_Mach": 0.1348463301088387,
+      "final_max_density_variation": 0.008652156218886375,
+      "peak_recorded_density_variation": 0.1063869334757328,
+      "all_recorded_values_within_solver_numerical_guards": true,
+      "final_solid_velocity_zero": true,
+      "wall_seconds": 182.421,
+      "final_field_file": "TOP_FINAL_FIELD.npz",
+      "final_field_sha256": "c91918dca73acfea1a9f5e7030b4881b290a0f6c48df46dd1fe3686d3fe0d352"
+    }
+  }
+}
