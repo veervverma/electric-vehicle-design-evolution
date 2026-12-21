@@ -1,0 +1,16 @@
+[
+  {
+    "case": "mega_top",
+    "attempted_Re": 1000,
+    "status": "Rejected: solver numerical guards exceeded",
+    "last_recorded_step": 4775,
+    "log": "work/mega-comparison/mega_top-solver-Re1000-rejected.log"
+  },
+  {
+    "case": "wingless_top",
+    "attempted_Re": 1000,
+    "status": "Rejected: solver numerical guards exceeded",
+    "last_recorded_step": 3875,
+    "log": "work/mega-comparison/wingless_top-solver-Re1000-rejected.log"
+  }
+]

@@ -1,0 +1,12 @@
+from pathlib import Path
+p=Path('work/wingless-video/render_video.py');s=p.read_text()
+s=s.replace("OUT=ROOT/'outputs/W11_WINGLESS_SIMULATION_VIDEOS';view=sys.argv[1];geo=json.loads((ROOT/f'work/wingless-video/{view}-mask.json').read_text());run=json.loads((OUT/f'{view.upper()}_RUN_STATS.json').read_text())", "OUT=ROOT/'outputs/W11_MEGA_HALF_FRONT_SIMULATION_VIDEOS';case=sys.argv[1];view=case.split('_')[-1];geo=json.loads((ROOT/f'work/mega-comparison/{case}.json').read_text());run=json.loads((OUT/f'{case.upper()}_RUN_STATS.json').read_text())")
+s=s.replace("xmin,xmax=-3.5,6.5;zmin,zmax=(0,3) if view=='side' else(.75,3.75);ix=int((xmin+5)/dx);iy=int(zmin/dx);cw=int(10/dx);ch=int(3/dx)", "xmin,xmax=(-4.5,7.5) if view=='side' else(-6,10);zmin,zmax=(0,3.6) if view=='side' else(2.4,7.2);ix=round((xmin-geo['xmin_m'])/dx);iy=round(zmin/dx);cw=round((xmax-xmin)/dx);ch=round((zmax-zmin)/dx)")
+s=s.replace('xm=-5+(xx+.5)*dx','xm=geo[\'xmin_m\']+(xx+.5)*dx')
+s=s.replace("f'W11_NO_WINGS_{view.upper()}_FLOW.mp4'", "f'W11_{case.upper()}_FLOW.mp4'")
+s=s.replace("(ROOT/f'work/wingless-video/fields/{view}')", "(ROOT/('work/wingless-video/fields/side' if case=='wingless_side' else f'work/mega-comparison/fields/{case}'))")
+s=s.replace("f'W11 NO FRONT / REAR WINGS  |  {view.upper()} PROJECTION'", "f\"W11 {'MEGA HALF-FRONT (4.5x / 9x)' if case.startswith('mega') else 'WINGLESS MATCHED CONTROL'} | {view.upper()}\"")
+s=s.replace("'ACTUAL WINGLESS MODEL  -  REDUCED-Re 2D NUMERICAL STUDY  -  NOT VALIDATED 3D CFD'", "'MATCHED COMPARISON  -  REDUCED-Re 2D STUDY  -  NO VALIDATED DOWNFORCE / DRAG PREDICTION'")
+s=s.replace("f'{view.upper()}_PREVIEW.png'", "f'{case.upper()}_PREVIEW.png'")
+s=s.replace('car lengths   Max Ma', 'reference lengths   Max Ma')
+p=Path('work/mega-comparison/render.py');p.write_text(s)

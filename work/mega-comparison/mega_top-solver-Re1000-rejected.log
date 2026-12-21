@@ -1,0 +1,18 @@
+mega_top 2000 0.13941586100164935 0.00905829668045044
+mega_top 4000 0.14712086511333716 0.01007704995572567
+/Users/vivek.verma/Documents/Codex/2026-07-30/electric-car-chassis-design/work/mega-comparison/run.cjs:1
+const fs=require('fs'),path=require('path'),caseName=process.argv[2],geo=JSON.parse(fs.readFileSync('work/mega-comparison/'+caseName+'.json'));let result;const self={postMessage:x=>result=x};new Function('self',fs.readFileSync('docs/side-flow-worker.js','utf8'))(self);const out='work/mega-comparison/fields/'+caseName;fs.mkdirSync(out,{recursive:true});const stats=[],start=Date.now();function save(){if(result.type==='error')throw Error(result.message);const a=new Float32Array(geo.nx*geo.ny*3);a.set(result.ux);a.set(result.uy,geo.nx*geo.ny);a.set(result.rho,geo.nx*geo.ny*2);fs.writeFileSync(out+'/'+String(stats.length).padStart(4,'0')+'.bin',Buffer.from(a.buffer));const {ux,uy,rho,...r}=result;stats.push(r);}self.onmessage({data:{type:'init',geometry:geo,re:1000,U:.03,steps:0}});save();for(let t=0;t<geo.steps;t+=geo.stride){self.onmessage({data:{type:'advance',steps:geo.stride}});save();if(stats.length%80===1)console.log(caseName,result.ticks,result.maxMach,result.maxRhoError);}fs.writeFileSync('outputs/W11_MEGA_HALF_FRONT_SIMULATION_VIDEOS/'+caseName.toUpperCase()+'_RUN_STATS.json',JSON.stringify({caseName,steps:geo.steps,stride:geo.stride,re:1000,U:.03,wall_seconds:(Date.now()-start)/1000,grid:[geo.nx,geo.ny],stats}));console.log('COMPLETE',caseName);
+                                                                                                                                                                                                                                                                                                                                                                                                                                           ^
+
+Error: Numerical limits exceeded. Reset with a lower Re or choose a finer grid.
+    at save (/Users/vivek.verma/Documents/Codex/2026-07-30/electric-car-chassis-design/work/mega-comparison/run.cjs:1:434)
+    at Object.<anonymous> (/Users/vivek.verma/Documents/Codex/2026-07-30/electric-car-chassis-design/work/mega-comparison/run.cjs:1:892)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.24.0

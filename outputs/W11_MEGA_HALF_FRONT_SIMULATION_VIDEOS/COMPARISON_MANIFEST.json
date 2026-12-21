@@ -1,0 +1,158 @@
+{
+  "method": "Matched external 2D D2Q9 TRT projection runs; NOT validated full-scale 3D CFD",
+  "force_prediction": false,
+  "grid_domain_independence_established": false,
+  "physical_validation": false,
+  "solver_sha256": "cf68ea675dbfaf9a9adbeee9445825338989524adcaabdc1613fd047e1df0455",
+  "reference": "Fixed wingless length for both geometries",
+  "rejected_attempts": [
+    {
+      "case": "mega_top",
+      "attempted_Re": 1000,
+      "status": "Rejected: solver numerical guards exceeded",
+      "last_recorded_step": 4775,
+      "log": "work/mega-comparison/mega_top-solver-Re1000-rejected.log"
+    },
+    {
+      "case": "wingless_top",
+      "attempted_Re": 1000,
+      "status": "Rejected: solver numerical guards exceeded",
+      "last_recorded_step": 3875,
+      "log": "work/mega-comparison/wingless_top-solver-Re1000-rejected.log"
+    }
+  ],
+  "runs": {
+    "mega_side": {
+      "source_model": "W11_MEGA_HALF_FRONT.glb",
+      "source_sha256": "753505b0c467f05ae5f22e682834db772a0d4de1c97451606ca975d261577194",
+      "grid": [
+        480,
+        144
+      ],
+      "domain_m": [
+        15.0,
+        4.5
+      ],
+      "reference_length_m": 5.513503074645996,
+      "Re": 1000,
+      "nu": 0.005292962951660156,
+      "steps": 19200,
+      "flow_age": 3.264712063509636,
+      "final_maxMach": 0.08516304914414571,
+      "final_density_variation": 0.0062963347882032394,
+      "video_file": "W11_MEGA_SIDE_FLOW.mp4",
+      "video_sha256": "1612bda48ac2b61e32aefab9846ee81c8c231925ebf10649e9b26cbe9c713b35",
+      "frames": 481,
+      "fps": 24,
+      "playback_seconds": 20.04,
+      "size": [
+        1600,
+        1200
+      ],
+      "decode_passed": true,
+      "final_solid_velocity_zero": true,
+      "field_file": "MEGA_SIDE_FINAL_FIELD.npz",
+      "field_sha256": "eb081be6a6e1141171ff621d4a35a89a9c03a2d98f95b680ebbf3fb171cbecdc"
+    },
+    "mega_top": {
+      "source_model": "W11_MEGA_HALF_FRONT.glb",
+      "source_sha256": "753505b0c467f05ae5f22e682834db772a0d4de1c97451606ca975d261577194",
+      "grid": [
+        480,
+        192
+      ],
+      "domain_m": [
+        24.0,
+        9.600000000000001
+      ],
+      "reference_length_m": 5.513503074645996,
+      "Re": 400,
+      "nu": 0.008270254611968994,
+      "steps": 12000,
+      "flow_age": 3.2647120635101894,
+      "final_maxMach": 0.13164200472580162,
+      "final_density_variation": 0.008793288841843605,
+      "video_file": "W11_MEGA_TOP_FLOW.mp4",
+      "video_sha256": "e17633afa91239ac121acd2a32b2a11e6447e0329bda15e5727359789933b856",
+      "frames": 481,
+      "fps": 24,
+      "playback_seconds": 20.04,
+      "size": [
+        1600,
+        1200
+      ],
+      "decode_passed": true,
+      "final_solid_velocity_zero": true,
+      "field_file": "MEGA_TOP_FINAL_FIELD.npz",
+      "field_sha256": "df3c70ef12eace5a20a5f35914e1912d0f31b2173ce2254fe976e2cc27efacf9"
+    },
+    "wingless_side": {
+      "source_model": "W11_NO_WINGS.glb",
+      "source_sha256": "6e6779ac8ed32d2dfbb9cbb652e365cb36133ec991a830b306f47ccc6ab1e708",
+      "grid": [
+        480,
+        144
+      ],
+      "domain_m": [
+        15.0,
+        4.5
+      ],
+      "reference_length_m": 5.513503074645996,
+      "Re": 1000,
+      "nu": 0.005292962951660156,
+      "steps": 19200,
+      "flow_age": 3.264712063509636,
+      "final_maxMach": 0.08101926853176958,
+      "final_density_variation": 0.006077013909816742,
+      "video_file": "W11_WINGLESS_SIDE_FLOW.mp4",
+      "video_sha256": "4df59a3c1bc378b1c318b182fd72421a4623c03dd77f4de69d327aa29951dc20",
+      "frames": 481,
+      "fps": 24,
+      "playback_seconds": 20.04,
+      "size": [
+        1600,
+        1200
+      ],
+      "decode_passed": true,
+      "final_solid_velocity_zero": true,
+      "field_file": "WINGLESS_SIDE_FINAL_FIELD.npz",
+      "field_sha256": "fd693c8f4482c5475b43999fd021e17c7a5bdc8ed105f359ecc84b1eaa595344"
+    },
+    "wingless_top": {
+      "source_model": "W11_NO_WINGS.glb",
+      "source_sha256": "6e6779ac8ed32d2dfbb9cbb652e365cb36133ec991a830b306f47ccc6ab1e708",
+      "grid": [
+        480,
+        192
+      ],
+      "domain_m": [
+        24.0,
+        9.600000000000001
+      ],
+      "reference_length_m": 5.513503074645996,
+      "Re": 400,
+      "nu": 0.008270254611968994,
+      "steps": 12000,
+      "flow_age": 3.2647120635101894,
+      "final_maxMach": 0.08329856406756779,
+      "final_density_variation": 0.003128359094262123,
+      "video_file": "W11_WINGLESS_TOP_FLOW.mp4",
+      "video_sha256": "9227051cf71d4f8f1d23086c3c3012c93e619e201fb786dc1ed278935f95cc20",
+      "frames": 481,
+      "fps": 24,
+      "playback_seconds": 20.04,
+      "size": [
+        1600,
+        1200
+      ],
+      "decode_passed": true,
+      "final_solid_velocity_zero": true,
+      "field_file": "WINGLESS_TOP_FINAL_FIELD.npz",
+      "field_sha256": "3aafca6f1e822f99fba84cf1a16be21c4ab35fa515237eed133619bc8ac87fa9"
+    }
+  },
+  "pair_checks": {
+    "side": "Matching grid/domain/U/reference length/Re/nu/frame ages/playback/color scales. Geometry differs.",
+    "top": "Matching grid/domain/U/reference length/Re/nu/frame ages/playback/color scales. Geometry differs."
+  }
+}
