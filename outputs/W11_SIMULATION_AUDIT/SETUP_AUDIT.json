@@ -1,0 +1,34 @@
+{
+  "solver_matches_recorded_hash": true,
+  "physical_validation": false,
+  "pairs": {
+    "side": {
+      "setup_matches": true,
+      "all_frame_ages_match": true,
+      "final_field_hashes_match": true,
+      "Re": 1000,
+      "grid": [
+        480,
+        144
+      ],
+      "domain_m": [
+        15.0,
+        4.5
+      ]
+    },
+    "top": {
+      "setup_matches": true,
+      "all_frame_ages_match": true,
+      "final_field_hashes_match": true,
+      "Re": 400,
+      "grid": [
+        480,
+        192
+      ],
+      "domain_m": [
+        24.0,
+        9.600000000000001
+      ]
+    }
+  }
+}

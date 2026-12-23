@@ -14,7 +14,7 @@ This is a software, recording-integrity and limited numerical-consistency audit.
 - Four sampled moments per video (0, 5, 10, 19.9 playback seconds) visually inspected. See CONTACT_1.png through CONTACT_6.png; their order matches VIDEO_AUDIT.json.
 - Startup uniform flow is an impulsive-start condition, not a missing-flow error.
 
-Detailed results: [VIDEO_AUDIT.json](VIDEO_AUDIT.json).
+Detailed results: [VIDEO_AUDIT.json](VIDEO_AUDIT.json) and [SETUP_AUDIT.json](SETUP_AUDIT.json). The latter independently checks matched-pair parameters and every recorded frame age, final-field hashes, and the unchanged recorded fluid-worker hash.
 
 ## Corrections made
 | Area | Correction |
@@ -38,7 +38,7 @@ The fluid worker (`docs/side-flow-worker.js`), masks, model meshes and saved sim
 
 ## Important remaining limitations
 1. Recorded side and top views are **2D projected-obstacle studies**, not a 3D solution around the car. They cannot resolve through-chassis cooling, true underfloor passage flow or reliable whole-car downforce.
-2. Matched comparison side views use Re = 1,000 on a 480 × 144 grid in a 15 × 4.5 reference-length domain. The matched top pair uses Re = 400 on a 480 × 192 grid in a 24 × 9.6 domain. The original standalone wingless top recording uses a different setup; use the two wingless files supplied on the matched comparison page when comparing against the mega car.
+2. Matched comparison side views use Re = 1,000 on a 480 × 144 grid in a 15 m × 4.5 m model-coordinate domain. The matched top pair uses Re = 400 on a 480 × 192 grid in a 24 m × 9.6 m model-coordinate domain. The original standalone wingless top recording uses a different setup; use the two wingless files supplied on the matched comparison page when comparing against the mega car.
 3. Within each matched comparison pair, reference length, viscosity, grid/domain and recorded flow age are held consistent. Side and top results are not the same physical case and should not be combined as independent force measurements.
 4. Failed Re = 1,000 top attempts remain excluded; reducing Reynolds number improves numerical stability but changes the physics. The published reduced-Re results do not represent a full-scale W11 at racing speed.
 5. Playback seconds, solver iterations and illustrative particle motion are different quantities. They are not interchangeable with elapsed full-scale seconds.
