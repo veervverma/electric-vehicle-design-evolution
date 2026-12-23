@@ -1,0 +1,85 @@
+{
+  "scope": "All six saved MP4s plus live-page code/UI audit",
+  "physical_validation": false,
+  "videos": [
+    {
+      "file": "outputs/W11_WINGLESS_SIMULATION_VIDEOS/W11_NO_WINGS_SIDE_FLOW.mp4",
+      "frames": 481,
+      "seconds": 20.04,
+      "source_hash_matches": true,
+      "video_hash_matches": true,
+      "complete_decode": true,
+      "all_recorded_fields_checked": true,
+      "solid_velocities_zero": true,
+      "finite_fields": true,
+      "maxMach_peak": 0.1128477549451235,
+      "max_density_variation_peak": 0.04984781704843044
+    },
+    {
+      "file": "outputs/W11_WINGLESS_SIMULATION_VIDEOS/W11_NO_WINGS_TOP_FLOW.mp4",
+      "frames": 481,
+      "seconds": 20.04,
+      "source_hash_matches": true,
+      "video_hash_matches": true,
+      "complete_decode": true,
+      "all_recorded_fields_checked": true,
+      "solid_velocities_zero": true,
+      "finite_fields": true,
+      "maxMach_peak": 0.13858829176974163,
+      "max_density_variation_peak": 0.1063869334757328
+    },
+    {
+      "file": "outputs/W11_MEGA_HALF_FRONT_SIMULATION_VIDEOS/W11_MEGA_SIDE_FLOW.mp4",
+      "frames": 481,
+      "seconds": 20.04,
+      "source_hash_matches": true,
+      "video_hash_matches": true,
+      "complete_decode": true,
+      "all_recorded_fields_checked": true,
+      "solid_velocities_zero": true,
+      "finite_fields": true,
+      "maxMach_peak": 0.11283130518935311,
+      "max_density_variation_peak": 0.053961608558893204
+    },
+    {
+      "file": "outputs/W11_MEGA_HALF_FRONT_SIMULATION_VIDEOS/W11_MEGA_TOP_FLOW.mp4",
+      "frames": 481,
+      "seconds": 20.04,
+      "source_hash_matches": true,
+      "video_hash_matches": true,
+      "complete_decode": true,
+      "all_recorded_fields_checked": true,
+      "solid_velocities_zero": true,
+      "finite_fields": true,
+      "maxMach_peak": 0.16502175263069857,
+      "max_density_variation_peak": 0.11987190134823322
+    },
+    {
+      "file": "outputs/W11_MEGA_HALF_FRONT_SIMULATION_VIDEOS/W11_WINGLESS_SIDE_FLOW.mp4",
+      "frames": 481,
+      "seconds": 20.04,
+      "source_hash_matches": true,
+      "video_hash_matches": true,
+      "complete_decode": true,
+      "all_recorded_fields_checked": true,
+      "solid_velocities_zero": true,
+      "finite_fields": true,
+      "maxMach_peak": 0.1128477549451235,
+      "max_density_variation_peak": 0.04984781704843044
+    },
+    {
+      "file": "outputs/W11_MEGA_HALF_FRONT_SIMULATION_VIDEOS/W11_WINGLESS_TOP_FLOW.mp4",
+      "frames": 481,
+      "seconds": 20.04,
+      "source_hash_matches": true,
+      "video_hash_matches": true,
+      "complete_decode": true,
+      "all_recorded_fields_checked": true,
+      "solid_velocities_zero": true,
+      "finite_fields": true,
+      "maxMach_peak": 0.11791065932410272,
+      "max_density_variation_peak": 0.09214242920279503
+    }
+  ],
+  "unique_field_snapshots_checked": 2405
+}

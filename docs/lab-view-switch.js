@@ -14,7 +14,7 @@
       colored:'Exterior flow · 2D side projection · reduced-Reynolds-number educational study',
       underfloor:'LIVE 2D · original W11 side projection · lower-car tracer focus · NOT an internal floor section',
       cooling:'LIVE 2D · original W11 top projection · EXTERIOR sidepod airflow only · internal cooling geometry unavailable',
-      '3d':'Original 3D W11 particle presentation'
+      '3d':'Archived UNVERIFIED 3D paths · illustrative particle timing, not a live 3D solver'
     };
     const summary=document.querySelector('#flow-region-summary');if(summary)summary.textContent=notes[view];
     const isColored=view!=='3d';
@@ -52,4 +52,4 @@
   choose(new URLSearchParams(location.search).get('view')||'colored',false);
 })();
 
-window.addEventListener('w11-model-ready',()=>window.dispatchEvent(new CustomEvent('w11-source-view',{detail:new URLSearchParams(location.search).get('view')||'3d'})));
+window.addEventListener('w11-model-ready',()=>{if(new URLSearchParams(location.search).get('view')==='3d')window.dispatchEvent(new CustomEvent('w11-source-view',{detail:'3d'}));});

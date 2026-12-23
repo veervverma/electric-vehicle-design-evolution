@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Interactive moving W11 aerodynamic wind-tunnel visualization using solver-derived CFD streamlines.">
+  <meta name="description" content="W11 educational 2D flow and archived unverified 3D path presentation.">
   <title>W11 Aerodynamic Lab — Interactive Wind Tunnel</title>
   <link rel="stylesheet" href="wind-tunnel.css?v=20261115-integrated">
   <script type="importmap">
@@ -21,7 +21,7 @@
       </div>
       <div class="run-state">
         <span class="status-light"></span>
-        <div><b>LIVE VISUALIZATION</b><small id="status-detail">moving W11 + attached CFD paths</small></div>
+        <div><b>LIVE VISUALIZATION</b><small id="status-detail">archived unverified flow · presentation timing</small></div>
       </div>
     </header>
 
@@ -34,23 +34,23 @@
     </nav>
     <section id="colored-flow-view" class="colored-flow-view" aria-label="Colored airflow simulation">
       <p id="flow-region-summary" style="margin:0;padding:12px 20px;color:#b8b0c5;font-size:11px">Live 2D flow around the W11 side projection · educational, reduced-Reynolds-number model · no validated full-scale forces</p>
-      <iframe id="colored-flow-frame" src="side-flow.html?embed=1&amp;v=20261118-projection1" title="Live W11 colored airflow with density, speed and viscosity controls"></iframe>
+      <iframe id="colored-flow-frame" src="side-flow.html?embed=1&amp;v=audit-1" title="Live W11 colored airflow with density, speed and viscosity controls"></iframe>
     </section>
     <section class="stage" id="three-flow-view" hidden>
       <div id="viewport" aria-label="Interactive W11 wind-tunnel visualization"></div>
-      <div id="loading" role="status"><span></span>Loading W11 and solved airflow…</div>
+      <div id="loading" role="status"><span></span>Loading W11 and archived unverified flow paths…</div>
 
       <div class="telemetry" aria-label="Wind tunnel telemetry">
         <article><span>WIND SPEED</span><strong id="speed-readout">300</strong><small>km/h</small></article>
         <article><span>VELOCITY</span><strong id="velocity-readout">83.3</strong><small>m/s</small></article>
         <article><span>DYNAMIC PRESSURE</span><strong id="pressure-readout">4.25</strong><small>kPa</small></article>
-        <article><span>CFD PATHS</span><strong id="path-readout">—</strong><small>continuous</small></article>
+        <article><span>ARCHIVED PATHS · UNVERIFIED</span><strong id="path-readout">—</strong><small>continuous</small></article>
       </div>
 
       <aside class="control-panel">
         <div class="panel-heading"><span>WIND-TUNNEL CONTROLS</span><button id="collapse" aria-label="Collapse controls">−</button></div>
         <div class="panel-body">
-          <label for="speed">Air speed <output id="speed-output">300 km/h</output></label>
+          <label for="speed">Reference speed (display only) <output id="speed-output">300 km/h</output></label>
           <input id="speed" type="range" min="60" max="330" step="5" value="300">
 
           <label for="density">Airflow particle density <output id="density-output">100%</output></label>
@@ -67,7 +67,7 @@
 
           <div class="control-label">Display</div>
           <label class="switch-row"><input id="trails" type="checkbox" checked><span>Continuous path lines</span></label>
-          <label class="switch-row"><input id="ambient" type="checkbox" checked><span>Freestream seed points</span></label>
+          <label class="switch-row"><input id="ambient" type="checkbox"><span>Decorative freestream dots (not solved)</span></label>
           <label class="switch-row"><input id="tunnel" type="checkbox" checked><span>Tunnel reference cage</span></label>
         </div>
 
@@ -127,7 +127,7 @@
     </footer>
   </main>
 
-  <script type="module" src="w11-source-view.js?v=20261118-source2"></script>
-  <script src="lab-view-switch.js?v=20261118-projection1"></script>
+  <script type="module" src="w11-source-view.js?v=audit-geometry-1"></script>
+  <script src="lab-view-switch.js?v=audit-1"></script>
 </body>
 </html>

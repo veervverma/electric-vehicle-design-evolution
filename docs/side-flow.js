@@ -68,8 +68,8 @@ worker.onmessage=({data})=>{
  $('#flow-times').textContent=data.flowTimes.toFixed(2);
  updatePhysicalReference();
  $('#mach').textContent=data.maxMach.toFixed(3);$('#rho').textContent=(data.maxRhoError*100).toFixed(2)+'%';
- $('#state').textContent=(data.flowTimes<3?'Developing wake':'Live 2D wake')+' · '+data.flowTimes.toFixed(2)+' car-length flow times';
- $('#phase-note').textContent=(data.maxRhoError>.05?'Startup / density variation above 5%: interpret the developing field cautiously. ':'')+(data.flowTimes<3?'Flow still developing: ':'Flow age: ')+data.flowTimes.toFixed(2)+' car-length flow times. Reduced-Re 2D study.';
+ $('#state').textContent=(data.flowTimes<3?'Developing wake':'Live 2D wake')+' · '+data.flowTimes.toFixed(2)+' reference-length flow times';
+ $('#phase-note').textContent=(data.maxRhoError>.05?'Startup / density variation above 5%: interpret the developing field cautiously. ':'')+(data.flowTimes<3?'Flow still developing: ':'Flow age: ')+data.flowTimes.toFixed(2)+' reference-length flow times. Reduced-Re 2D study.';
  drawHeat();request();
 };
 window.addEventListener('message',event=>{
@@ -87,7 +87,7 @@ function sample(x,y){
  for(let k=0;k<4;k++){u+=ux[ids[k]]*w[k];v+=uy[ids[k]]*w[k];}return [u,v];
 }
 function animate(now){
- requestAnimationFrame(animate);const dt=Math.min(.04,(now-last)/1000);last=now;if(!geo||!ux||!embedActive)return;
+ requestAnimationFrame(animate);const dt=Math.min(.04,(now-last)/1000);last=now;if(loadingGrid){ctx.fillStyle='#160b25';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#ffcc64';ctx.font='20px system-ui';ctx.fillText('Loading selected geometry…',32,40);return;}if(!geo||!ux||!embedActive)return;
  if(running){
   const fade=.025+(1-Number($('#trail').value)/100)*.25;
   tctx.globalCompositeOperation='destination-out';tctx.fillStyle='rgba(0,0,0,'+fade+')';tctx.fillRect(0,0,trails.width,trails.height);tctx.globalCompositeOperation='source-over';
@@ -196,7 +196,7 @@ window.addEventListener('message',event=>{
  if(event.data.region!==$('#region').value)setRegion(event.data.region);
 });
 async function loadGrid(){
- const ticket=++gridRequest;loadingGrid=true;$('#state').textContent='Loading fine W11 geometry…';
+ const ticket=++gridRequest;loadingGrid=true;$('#state').textContent='Loading '+$('#region').value+' geometry · '+$('#grid').value+' columns…';
  try{
   const response=wingDemo?null:await fetch(($('#region').value==='exterior'?'w11-side-mask-':'w11-'+$('#region').value+'-projection-')+$('#grid').value+'.json');
   if(response&&!response.ok)throw Error('Selected W11 grid unavailable');

@@ -219,14 +219,11 @@ function addCar(gltf) {
 const airflowCurveSamples = new WeakMap();
 const airflowSamplePoint = new THREE.Vector3();
 function sampleAirflowCurve(curve, phase) {
-  let samples = airflowCurveSamples.get(curve);
-  if (!samples) {
-    samples = curve.getPoints(1024);
-    airflowCurveSamples.set(curve, samples);
-  }
-  const t = Math.max(0, Math.min(1, phase)) * (samples.length - 1);
-  const i = Math.min(Math.floor(t), samples.length - 2);
-  return airflowSamplePoint.copy(samples[i]).lerp(samples[i + 1], t - i);
+ let cache=airflowCurveSamples.get(curve);
+ if(!cache){const p=curve.auditPoints;const cumulative=new Float64Array(p.length);for(let i=1;i<p.length;i++)cumulative[i]=cumulative[i-1]+p[i].distanceTo(p[i-1]);cache={points:p,cumulative,total:cumulative[p.length-1]};airflowCurveSamples.set(curve,cache);}
+ const distance=THREE.MathUtils.clamp(phase,0,1)*cache.total;let lo=0,hi=cache.points.length-1;
+ while(hi-lo>1){const m=(lo+hi)>>1;if(cache.cumulative[m]<=distance)lo=m;else hi=m;}
+ const span=cache.cumulative[hi]-cache.cumulative[lo];return airflowSamplePoint.copy(cache.points[lo]).lerp(cache.points[hi],span?(distance-cache.cumulative[lo])/span:0);
 }
 
 function addFlow(data) {
@@ -239,7 +236,7 @@ function addFlow(data) {
     // upper/side body in this coarse field, so it is shown as general solved
     // flow rather than being mislabeled as an underfloor connection.
     const displayRegion = entry.region === 'front_wing_to_diffuser' ? 'whole_car' : entry.region;
-    const curve = new THREE.CurvePath();
+    const curve = new THREE.CurvePath();curve.auditPoints=points;
     for(let i=1;i<points.length;i++)curve.add(new THREE.LineCurve3(points[i-1],points[i]));
     const geometry = new THREE.BufferGeometry().setFromPoints(points);
     const base = regionColor[displayRegion];
@@ -251,7 +248,7 @@ function addFlow(data) {
       lineColor.push(c.r, c.g, c.b);
     });
     geometry.setAttribute('color', new THREE.Float32BufferAttribute(lineColor, 3));
-    const material = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: displayRegion === 'underfloor' ? .64 : .42, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: displayRegion === 'whole_car' });
+    const material = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: displayRegion === 'underfloor' ? .64 : .42, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true });
     const line = new THREE.Line(geometry, material);
     line.renderOrder = displayRegion === 'whole_car' ? 1 : 3;
     line.userData.region = displayRegion; flowGroup.add(line);
@@ -268,7 +265,7 @@ function addFlow(data) {
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-  const material = new THREE.PointsMaterial({ size: 2.2, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: .82, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false });
+  const material = new THREE.PointsMaterial({ size: 2.2, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: .82, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true });
   particleCloud = new THREE.Points(geometry, material); flowGroup.add(particleCloud);
   document.querySelector('#path-readout').textContent = data.streamline_count;
 }
@@ -336,7 +333,7 @@ function setMode(mode) {
   if (ambientCloud) ambientCloud.visible = (mode === 'all' || mode === 'drive') && document.querySelector('#ambient').checked;
   document.querySelector('#drive-hud').hidden = mode !== 'drive';
   const status = document.querySelector('#status-detail');
-  status.textContent = mode === 'drive' ? 'moving W11 + attached CFD paths' : (mode === 'focus' ? 'focused floor / diffuser visualization' : (mode === 'inspect' ? 'static detailed W11 inspection' : 'CFD paths + continuity tracing guide'));
+  status.textContent = mode === 'drive' ? 'presentation motion + archived unverified paths' : (mode === 'focus' ? 'focused floor / diffuser visualization' : (mode === 'inspect' ? 'static detailed W11 inspection' : 'archived UNVERIFIED external paths · illustrative particle timing'));
   if (mode === 'drive') setCamera('iso');
   if (mode === 'focus') setCamera('floor');
   if (mode === 'inspect') setCamera('iso');
@@ -440,12 +437,14 @@ function updateAmbient(dt) {
   if (!ambientCloud || !running) return;
   const position = ambientCloud.geometry.attributes.position;
   const step = dt * windSpeed * .15;
+  if (ambientCloud.visible) {
   for (let i = 0; i < position.count; i++) {
     let x = position.getX(i) + step;
     if (x > 245) x = -245;
     position.setX(i, x);
   }
   position.needsUpdate = true;
+  }
   beltMarkers.forEach(marker => {
     marker.position.x += step * .62;
     if (marker.position.x > 245) marker.position.x -= 490;
@@ -554,7 +553,8 @@ function sourceView(view) {
   let notice=document.querySelector('#source-model-notice');
   if(!notice){notice=document.createElement('p');notice.id='source-model-notice';notice.style.cssText='position:absolute;bottom:100px;left:20px;right:320px;z-index:8;background:#101820e8;color:#ffe4a1;padding:14px;font:12px/1.6 monospace;pointer-events:none';host.appendChild(notice);}
   notice.textContent=view==='cooling'?'ORIGINAL W11 GLB — sidepod inspection only. Internal ducts/radiators are not defined in this asset. NO internal cooling simulation is shown.':view==='underfloor'?'ORIGINAL W11 GLB — actual underside geometry. Legacy external flow samples only; no invented inlet connectors. NOT validated CFD.':'';
-  notice.hidden=!['underfloor','cooling'].includes(view);
+  if(view==='3d')notice.textContent='ARCHIVED EXTERNAL PATHS · UNVERIFIED · particle timing is illustrative, not a transient 3D flow solution. Decorative dots are not computed air motion.';
+  notice.hidden=!['3d','underfloor','cooling'].includes(view);
   resetDrivePose(); setAutoDrive(false);
   car.traverse(node=>{
     if(!node.isMesh)return;
